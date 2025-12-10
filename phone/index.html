@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Hand Tracker - Physics Sandbox</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- MediaPipe Hands -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <!-- Socket.io Client -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <!-- PeerJS -->
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <!-- QRCode -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Connection Screen -->
+    <div id="connection-screen" class="screen active">
+        <div class="logo">🖐️</div>
+        <h1>Hand Physics Sandbox</h1>
+        <p class="subtitle">Phone Controller</p>
+        
+        <div id="connecting-status" class="hidden">
+            <div class="spinner"></div>
+            <p>Initializing...</p>
+        </div>
+        
+        <div id="room-info" class="hidden">
+            <div id="qr-container">
+                <canvas id="qr-code"></canvas>
+            </div>
+            <div class="room-code-display">
+                <span class="label">Room Code</span>
+                <span id="room-code" class="code">------</span>
+            </div>
+            <p class="instruction">Open the laptop app and enter this code</p>
+            <div id="connection-status" class="status-indicator">
+                <span class="dot"></span>
+                <span class="text">Waiting for laptop...</span>
+            </div>
+        </div>
+        
+        <button id="start-btn" class="primary-btn">Start Camera</button>
+    </div>
+
+    <!-- Permission Screen -->
+    <div id="permission-screen" class="screen">
+        <div class="icon">📷</div>
+        <h2>Camera Access Required</h2>
+        <p>We need camera access to track your hand movements.</p>
+        <p class="note">Your camera feed stays on your phone - only hand position data is sent.</p>
+        <button id="permission-btn" class="primary-btn">Allow Camera</button>
+        <div id="permission-error" class="error hidden">
+            <p>Camera access was denied. Please enable it in your browser settings.</p>
+            <button id="retry-permission-btn" class="secondary-btn">Try Again</button>
+        </div>
+    </div>
+
+    <!-- Capture Screen -->
+    <div id="capture-screen" class="screen">
+        <div class="video-container">
+            <video id="video" playsinline></video>
+            <canvas id="overlay"></canvas>
+        </div>
+        
+        <div class="hud">
+            <div class="hud-top">
+                <div class="stat" id="fps-stat">
+                    <span class="value">--</span>
+                    <span class="label">FPS</span>
+                </div>
+                <div class="stat" id="latency-stat">
+                    <span class="value">--</span>
+                    <span class="label">ms</span>
+                </div>
+                <div class="stat" id="quality-stat">
+                    <span class="value dot green"></span>
+                    <span class="label">Quality</span>
+                </div>
+            </div>
+            
+            <div class="hud-bottom">
+                <div id="gesture-display" class="gesture-display">
+                    <span class="gesture-icon">✋</span>
+                    <span class="gesture-name">Open Hand</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="toggle-skeleton" class="control-btn active" title="Toggle Skeleton">
+                <span>🦴</span>
+            </button>
+            <button id="settings-btn" class="control-btn" title="Settings">
+                <span>⚙️</span>
+            </button>
+            <button id="disconnect-btn" class="control-btn danger" title="Disconnect">
+                <span>✕</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Settings</h3>
+            <div class="setting">
+                <label>Hand Skeleton Overlay</label>
+                <input type="checkbox" id="setting-skeleton" checked>
+            </div>
+            <div class="setting">
+                <label>Detection Confidence</label>
+                <input type="range" id="setting-confidence" min="0.3" max="0.9" step="0.1" value="0.5">
+                <span id="confidence-value">0.5</span>
+            </div>
+            <div class="setting">
+                <label>Tracking Smoothing</label>
+                <input type="range" id="setting-smoothing" min="0" max="5" step="1" value="2">
+                <span id="smoothing-value">2</span>
+            </div>
+            <div class="connection-info">
+                <p>Room: <span id="settings-room-code">------</span></p>
+                <p>Peer ID: <span id="settings-peer-id">------</span></p>
+            </div>
+            <button id="close-settings" class="primary-btn">Close</button>
+        </div>
+    </div>
+
+    <script src="hand-tracker.js"></script>
+    <script src="network.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

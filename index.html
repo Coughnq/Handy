@@ -1,1 +1,177 @@
-!
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hand Physics Sandbox</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .logo {
+            font-size: 6rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            color: #a0aec0;
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+        }
+        
+        .links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+        
+        a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 3rem;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            color: white;
+            text-decoration: none;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        a:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3) 0%, rgba(118, 75, 162, 0.3) 100%);
+        }
+        
+        a .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        a .label {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        a .desc {
+            font-size: 0.9rem;
+            color: #a0aec0;
+            margin-top: 0.5rem;
+        }
+        
+        .instructions {
+            max-width: 600px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 16px;
+        }
+        
+        .instructions h2 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #a0aec0;
+        }
+        
+        .instructions ol {
+            text-align: left;
+            padding-left: 1.5rem;
+        }
+        
+        .instructions li {
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+        
+        .instructions code {
+            background: rgba(102, 126, 234, 0.2);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 4rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .links {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="logo">🖐️</div>
+    <h1>Hand Physics Sandbox</h1>
+    <p class="subtitle">Control 3D physics with your hands</p>
+    
+    <div class="links">
+        <a href="/phone/">
+            <span class="icon">📱</span>
+            <span class="label">Phone Controller</span>
+            <span class="desc">Open on your iPhone</span>
+        </a>
+        <a href="/laptop-dev/">
+            <span class="icon">💻</span>
+            <span class="label">3D Sandbox</span>
+            <span class="desc">Open on your laptop</span>
+        </a>
+    </div>
+    
+    <div class="instructions">
+        <h2>Quick Start Guide</h2>
+        <ol>
+            <li>Open the <strong>Phone Controller</strong> on your iPhone</li>
+            <li>Note the 6-digit room code displayed</li>
+            <li>Open the <strong>3D Sandbox</strong> on your laptop</li>
+            <li>Enter the room code to connect</li>
+            <li>Allow camera access on your phone</li>
+            <li>Use hand gestures to manipulate objects!</li>
+        </ol>
+    </div>
+</body>
+</html>
