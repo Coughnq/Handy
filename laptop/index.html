@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hand Physics Sandbox</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Connection Screen -->
+    <div id="connection-screen" class="screen active">
+        <div class="connection-container">
+            <div class="logo">🖐️</div>
+            <h1>Hand Physics Sandbox</h1>
+            <p class="subtitle">Control 3D physics with your hands</p>
+            
+            <div class="connection-box">
+                <label for="room-code-input">Enter Room Code</label>
+                <input type="text" id="room-code-input" placeholder="ABC123" maxlength="6" autocomplete="off">
+                <button id="connect-btn" class="primary-btn">Connect</button>
+            </div>
+            
+            <div id="connection-status" class="status hidden">
+                <div class="spinner"></div>
+                <span>Connecting...</span>
+            </div>
+            
+            <div id="connection-error" class="error hidden">
+                <span>Connection failed. Please check the room code.</span>
+            </div>
+            
+            <div class="instructions">
+                <h3>How to use:</h3>
+                <ol>
+                    <li>Open the phone app on your iPhone</li>
+                    <li>Enter the 6-digit room code shown above</li>
+                    <li>Allow camera access on your phone</li>
+                    <li>Start manipulating objects with your hands!</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app-screen" class="screen">
+        <canvas id="canvas"></canvas>
+        
+        <!-- HUD -->
+        <div id="hud">
+            <div class="hud-top-left">
+                <div class="stat-group">
+                    <div class="stat">
+                        <span class="label">FPS</span>
+                        <span id="hud-fps" class="value">60</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">Latency</span>
+                        <span id="hud-latency" class="value">--</span>
+                        <span class="unit">ms</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">Objects</span>
+                        <span id="hud-objects" class="value">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hud-top-right">
+                <div id="connection-indicator" class="connection-indicator">
+                    <span class="dot"></span>
+                    <span class="text">Connected</span>
+                </div>
+            </div>
+            
+            <div class="hud-bottom-left">
+                <div id="gesture-indicator" class="gesture-indicator hidden">
+                    <span class="icon">🤏</span>
+                    <span class="label">Pinch</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Spawn Menu -->
+        <div id="spawn-menu" class="spawn-menu">
+            <button class="spawn-btn" data-type="cube" title="Cube">
+                <span class="icon">📦</span>
+            </button>
+            <button class="spawn-btn" data-type="sphere" title="Sphere">
+                <span class="icon">🔮</span>
+            </button>
+            <button class="spawn-btn" data-type="cylinder" title="Cylinder">
+                <span class="icon">🥫</span>
+            </button>
+            <button class="spawn-btn" data-type="capsule" title="Capsule">
+                <span class="icon">💊</span>
+            </button>
+            <button class="spawn-btn" data-type="box" title="Box/Plank">
+                <span class="icon">📏</span>
+            </button>
+            <div class="spawn-divider"></div>
+            <button class="spawn-btn" data-type="stack" title="Spawn Stack">
+                <span class="icon">🏗️</span>
+            </button>
+            <button class="spawn-btn danger" data-type="clear" title="Clear All">
+                <span class="icon">🗑️</span>
+            </button>
+        </div>
+        
+        <!-- Controls Panel -->
+        <div id="controls-panel" class="controls-panel">
+            <button id="toggle-controls" class="toggle-btn" title="Settings">⚙️</button>
+            <div class="controls-content hidden">
+                <h3>Settings</h3>
+                
+                <div class="control-group">
+                    <label>Gravity</label>
+                    <input type="range" id="gravity-slider" min="0" max="20" step="0.5" value="9.82">
+                    <span id="gravity-value">9.82</span>
+                </div>
+                
+                <div class="control-group">
+                    <label>Time Scale</label>
+                    <input type="range" id="timescale-slider" min="0.1" max="2" step="0.1" value="1">
+                    <span id="timescale-value">1.0</span>
+                </div>
+                
+                <div class="control-group">
+                    <label>Throw Power</label>
+                    <input type="range" id="throw-slider" min="0.5" max="5" step="0.5" value="2">
+                    <span id="throw-value">2.0</span>
+                </div>
+                
+                <div class="control-group">
+                    <label>Hand Visualization</label>
+                    <select id="hand-viz-select">
+                        <option value="spheres">Spheres</option>
+                        <option value="skeleton">Skeleton</option>
+                        <option value="ghost">Ghost Hands</option>
+                        <option value="minimal">Minimal</option>
+                        <option value="none">Hidden</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label>
+                        <input type="checkbox" id="shadows-checkbox" checked>
+                        Shadows
+                    </label>
+                </div>
+                
+                <div class="control-group">
+                    <label>
+                        <input type="checkbox" id="grid-checkbox" checked>
+                        Show Grid
+                    </label>
+                </div>
+                
+                <div class="button-group">
+                    <button id="save-btn" class="small-btn">💾 Save</button>
+                    <button id="load-btn" class="small-btn">📂 Load</button>
+                </div>
+                
+                <button id="disconnect-btn" class="small-btn danger">Disconnect</button>
+            </div>
+        </div>
+        
+        <!-- Instructions Overlay -->
+        <div id="instructions-overlay" class="instructions-overlay">
+            <div class="instructions-content">
+                <h2>🖐️ Hand Physics Sandbox</h2>
+                <div class="instruction-grid">
+                    <div class="instruction">
+                        <span class="icon">🤏</span>
+                        <span class="text"><strong>Pinch</strong> to grab small objects</span>
+                    </div>
+                    <div class="instruction">
+                        <span class="icon">✊</span>
+                        <span class="text"><strong>Grab</strong> to hold larger objects</span>
+                    </div>
+                    <div class="instruction">
+                        <span class="icon">🖐️</span>
+                        <span class="text"><strong>Push</strong> with open palm</span>
+                    </div>
+                    <div class="instruction">
+                        <span class="icon">🎯</span>
+                        <span class="text"><strong>Release</strong> to throw</span>
+                    </div>
+                </div>
+                <button id="dismiss-instructions" class="primary-btn">Got it!</button>
+            </div>
+        </div>
+        
+        <!-- Save/Load Modal -->
+        <div id="save-load-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3 id="modal-title">Save Scene</h3>
+                <div id="save-section">
+                    <input type="text" id="save-name" placeholder="Scene name">
+                    <button id="confirm-save" class="primary-btn">Save</button>
+                </div>
+                <div id="load-section" class="hidden">
+                    <div id="save-slots" class="save-slots"></div>
+                    <div class="button-group">
+                        <button id="import-btn" class="small-btn">Import JSON</button>
+                        <input type="file" id="import-file" accept=".json" class="hidden">
+                    </div>
+                </div>
+                <button id="close-modal" class="small-btn">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
